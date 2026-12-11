@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080908">
+  <meta name="description" content="ИМПУЛЬС — концепт московского спортклуба 24/7. Силовой зал, кардио и восстановление.">
+  <title>ИМПУЛЬС — Спортклуб 24/7</title>
+  <link rel="icon" href="assets/impulse.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/oswald-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-signal" viewBox="0 0 38 30"><path d="M1 16h8l4-11 6 21 6-21 4 11h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Импульс — в начало">
+        <svg aria-hidden="true"><use href="#i-signal"/></svg><span>ИМПУЛЬС<span class="brand-period">.</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#zones">Зоны</a><a href="#schedule">Расписание</a><a href="#membership">Абонементы</a>
+      </nav>
+      <a class="button button-outline header-cta" href="#visit" data-book>Первый визит</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-visual" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/hero-mobile.webp" width="680" height="850">
+          <img src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow hero-kicker"><span class="live-dot" aria-hidden="true"></span> Спортклуб 24/7 <span class="eyebrow-divider">/</span> Москва</p>
+          <h1 id="headline"><span class="hero-line">Включи</span><span class="hero-line dot-type">импульс.</span></h1>
+          <p class="hero-description">Сила, кардио и восстановление под одной крышей. Тренируйся в своём ритме — даже после полуночи.</p>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#visit" data-book>Попробовать бесплатно</a>
+            <a class="subtle-link" href="#zones">Смотреть зал <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <button class="light-toggle" type="button" aria-pressed="false" hidden>
+          <svg aria-hidden="true"><use href="#i-light"/></svg><span>Приглушить свет</span>
+        </button>
+      </div>
+      <div class="wrap hero-footer">
+        <dl class="stats">
+          <div><dt>24<span>/</span>7</dt><dd>Открыт каждый день</dd></div>
+          <div><dt>03</dt><dd>Тренировочные зоны</dd></div>
+          <div><dt>0 <span>₽</span></dt><dd>Первый визит</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="zones" aria-labelledby="zones-heading">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow section-label"><span></span> Пространство</p>
+          <h2 id="zones-heading">Три зоны. <span>Один ритм.</span></h2>
+        </div>
+        <p>Выбери нагрузку под свой день. Все три зоны доступны с любым абонементом.</p>
+      </div>
+      <div class="zone-grid">
+        <article class="zone-card" data-reveal>
+          <img loading="lazy" decoding="async" src="assets/strength.webp" alt="" width="540" height="830">
+          <div class="zone-caption">
+            <p class="eyebrow">Силовая зона</p>
+            <h3>Сила</h3>
+            <p>Свободные веса, стойки и помосты.</p>
+          </div>
+          <a class="zone-link" href="#schedule" data-zone="strength" aria-label="Расписание силовых тренировок"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="zone-card" data-reveal>
+          <img loading="lazy" decoding="async" src="assets/cardio.webp" alt="" width="540" height="830">
+          <div class="zone-caption">
+            <p class="eyebrow">Кардио</p>
+            <h3>Пульс</h3>
+            <p>Бег, гребля и интервалы.</p>
+          </div>
+          <a class="zone-link" href="#schedule" data-zone="cardio" aria-label="Расписание кардиотренировок"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="zone-card" data-reveal>
+          <img loading="lazy" decoding="async" src="assets/recovery.webp" alt="" width="540" height="830">
+          <div class="zone-caption">
+            <p class="eyebrow">Восстановление</p>
+            <h3>Выдох</h3>
+            <p>Мобилити и мягкая растяжка.</p>
+          </div>
+          <a class="zone-link" href="#schedule" data-zone="recovery" aria-label="Расписание тренировок на восстановление"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="band">
+      <section class="section wrap schedule" id="schedule" aria-labelledby="schedule-heading">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow section-label"><span></span> Групповые занятия</p>
+            <h2 id="schedule-heading">Поймай <span>ритм.</span></h2>
+          </div>
+          <p>Зал открыт круглосуточно. В расписании — занятия с тренером. Время московское.</p>
+        </div>
+        <div class="schedule-controls" hidden>
+          <div class="days" role="group" aria-label="День недели">
+            <button type="button" data-day="0" aria-label="Понедельник" aria-pressed="true">Пн</button>
+            <button type="button" data-day="1" aria-label="Вторник" aria-pressed="false">Вт</button>
+            <button type="button" data-day="2" aria-label="Среда" aria-pressed="false">Ср</button>
+            <button type="button" data-day="3" aria-label="Четверг" aria-pressed="false">Чт</button>
+            <button type="button" data-day="4" aria-label="Пятница" aria-pressed="false">Пт</button>
+            <button type="button" data-day="5" aria-label="Суббота" aria-pressed="false">Сб</button>
+            <button type="button" data-day="6" aria-label="Воскресенье" aria-pressed="false">Вс</button>
+          </div>
+          <label class="select-shell"><span class="visually-hidden">Зона</span><select id="zone-filter">
+            <option value="">Все зоны</option><option value="strength">Сила</option><option value="cardio">Пульс</option><option value="recovery">Выдох</option>
+          </select></label>
+        </div>
+        <p class="visually-hidden" id="schedule-status" role="status"></p>
+        <div class="schedule-list">
+          <article class="schedule-row" data-session-day="0" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Понедельник</span><time>07:30</time></div>
+            <div class="schedule-name"><h3>Старт с пульсом</h3><p>35 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Старт с пульсом»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="0" data-session-zone="strength">
+            <div class="schedule-time"><span class="schedule-weekday">Понедельник</span><time>18:30</time></div>
+            <div class="schedule-name"><h3>База силы</h3><p>55 мин · Сила</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «База силы»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="0" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Понедельник</span><time>20:00</time></div>
+            <div class="schedule-name"><h3>Свободные плечи</h3><p>40 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Свободные плечи»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="1" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Вторник</span><time>09:00</time></div>
+            <div class="schedule-name"><h3>Подвижность</h3><p>40 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Подвижность»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="1" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Вторник</span><time>19:00</time></div>
+            <div class="schedule-name"><h3>Гребные интервалы</h3><p>45 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Гребные интервалы»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="2" data-session-zone="strength">
+            <div class="schedule-time"><span class="schedule-weekday">Среда</span><time>08:00</time></div>
+            <div class="schedule-name"><h3>Техника тяги</h3><p>50 мин · Сила</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Техника тяги»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="2" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Среда</span><time>18:30</time></div>
+            <div class="schedule-name"><h3>Интервальный бег</h3><p>40 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Интервальный бег»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="2" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Среда</span><time>20:00</time></div>
+            <div class="schedule-name"><h3>Мягкая растяжка</h3><p>45 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Мягкая растяжка»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="3" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Четверг</span><time>12:30</time></div>
+            <div class="schedule-name"><h3>Мобилити</h3><p>40 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Мобилити»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="3" data-session-zone="strength">
+            <div class="schedule-time"><span class="schedule-weekday">Четверг</span><time>19:00</time></div>
+            <div class="schedule-name"><h3>Присед и жим</h3><p>55 мин · Сила</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Присед и жим»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="4" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Пятница</span><time>07:30</time></div>
+            <div class="schedule-name"><h3>Пульс на темпе</h3><p>40 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Пульс на темпе»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="4" data-session-zone="strength">
+            <div class="schedule-time"><span class="schedule-weekday">Пятница</span><time>18:00</time></div>
+            <div class="schedule-name"><h3>Силовой круг</h3><p>50 мин · Сила</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Силовой круг»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="4" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Пятница</span><time>19:30</time></div>
+            <div class="schedule-name"><h3>Выдох после недели</h3><p>45 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Выдох после недели»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="5" data-session-zone="strength">
+            <div class="schedule-time"><span class="schedule-weekday">Суббота</span><time>10:00</time></div>
+            <div class="schedule-name"><h3>Техника штанги</h3><p>55 мин · Сила</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Техника штанги»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="5" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Суббота</span><time>12:00</time></div>
+            <div class="schedule-name"><h3>Кардио-микс</h3><p>45 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Кардио-микс»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="6" data-session-zone="cardio">
+            <div class="schedule-time"><span class="schedule-weekday">Воскресенье</span><time>11:00</time></div>
+            <div class="schedule-name"><h3>Спокойный темп</h3><p>40 мин · Пульс</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Спокойный темп»">Выбрать</a>
+          </article>
+          <article class="schedule-row" data-session-day="6" data-session-zone="recovery">
+            <div class="schedule-time"><span class="schedule-weekday">Воскресенье</span><time>13:00</time></div>
+            <div class="schedule-name"><h3>Полное восстановление</h3><p>45 мин · Выдох</p></div>
+            <a class="button button-small" href="#visit" data-book data-session aria-label="Выбрать занятие «Полное восстановление»">Выбрать</a>
+          </article>
+          <p class="schedule-empty" hidden>В этот день занятий в выбранной зоне нет. Выбери другой день или посмотри все зоны.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section wrap" id="membership" aria-labelledby="membership-heading">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow section-label"><span></span> Абонементы</p>
+          <h2 id="membership-heading">Набери <span>темп.</span></h2>
+        </div>
+        <p>Тренируйся самостоятельно или добавь занятия в группе. Любой тариф можно попробовать на первом визите.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <div>
+            <h3>База</h3>
+            <p class="price">3 900 <span>₽</span><small>/ месяц</small></p>
+          </div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Доступ в клуб 24/7</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Все тренировочные зоны</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Вводная тренировка</li>
+          </ul>
+          <a class="button button-outline" href="#visit" data-book data-plan="База">Попробовать «Базу»</a>
+        </article>
+        <article class="plan plan-accent" data-reveal>
+          <div>
+            <h3>Полный ритм</h3>
+            <p class="price">6 900 <span>₽</span><small>/ месяц</small></p>
+          </div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Всё из тарифа «База»</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Групповые занятия по расписанию</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Одна персональная тренировка в месяц</li>
+          </ul>
+          <a class="button button-accent" href="#visit" data-book data-plan="Полный ритм">Попробовать «Полный ритм»</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Перед визитом</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Подойдёт ли зал новичку?</summary>
+          <p>Да. На вводной тренировке тренер покажет зоны, объяснит, как пользоваться оборудованием, и поможет выбрать подходящую нагрузку.</p>
+        </details>
+        <details>
+          <summary>Что взять с собой?</summary>
+          <p>Удобную форму, сменные кроссовки, полотенце и бутылку для воды.</p>
+        </details>
+        <details>
+          <summary>Здесь можно реально записаться?</summary>
+          <p>«Импульс» — вымышленный клуб. Ты можешь пройти весь сценарий демозаписи без телефона, почты и оплаты.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-heading">
+      <div class="wrap visit-inner">
+        <p class="eyebrow section-label"><span></span> Первый визит</p>
+        <h2 id="visit-heading">Сделай <span class="dot-type">первый шаг.</span></h2>
+        <p>Выбери зону и пройди демозапись. Для неё не нужны телефон и почта.</p>
+        <button class="button button-accent" type="button" data-book hidden>Выбрать тренировку</button>
+        <noscript><p>Для демозаписи нужно включить JavaScript.</p></noscript>
+        <svg class="visit-signal" aria-hidden="true"><use href="#i-signal"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top" aria-label="Импульс — в начало">
+        <svg aria-hidden="true"><use href="#i-signal"/></svg><span>ИМПУЛЬС<span class="brand-period">.</span></span>
+      </a>
+      <p>Концепт вымышленного спортклуба</p>
+      <a href="documents.html">Документы</a>
+    </div>
+  </footer>
+
+  <dialog class="booking" aria-labelledby="booking-title">
+    <button class="icon-button close-dialog" type="button" aria-label="Закрыть окно"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="booking-form">
+      <p class="eyebrow section-label"><span></span> Демо · без оплаты</p>
+      <h2 id="booking-title">Первый визит</h2>
+      <p class="booking-context"></p>
+      <form>
+        <label for="booking-zone">Что хочешь попробовать?</label>
+        <span class="select-shell"><select id="booking-zone" name="zone">
+          <option value="strength">Сила · свободные веса</option>
+          <option value="cardio">Пульс · кардио и интервалы</option>
+          <option value="recovery">Выдох · восстановление</option>
+        </select></span>
+        <p class="form-note">Демо не создаёт бронирование и не просит контактных данных.</p>
+        <button type="submit" class="button button-accent">Подтвердить демовизит</button>
+      </form>
+    </div>
+    <div class="booking-success" hidden>
+      <span class="success-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 id="booking-success-title" tabindex="-1">Демо пройдено</h2>
+      <p class="booking-result"></p>
+      <button class="button button-accent finish-dialog" type="button">Готово</button>
+    </div>
+  </dialog>
+</body>
+</html>
