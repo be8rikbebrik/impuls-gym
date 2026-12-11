@@ -8,7 +8,6 @@ lightToggle.addEventListener('click', () => {
   lightToggle.setAttribute('aria-pressed', isDim);
 });
 
-const assemblyToggle = hero.querySelector('.assembly-toggle');
 const glyphs = [...hero.querySelectorAll('.hero-assembly .dot-type')];
 const glyphTrajectories = [
   [-.53, .56, -31, 70, 1810],
@@ -20,22 +19,8 @@ const glyphTrajectories = [
   [.79, .47, -21, 120, 2100],
   [1.21, -.55, 47, 400, 1740],
 ];
-let glyphAnimations = [];
-
-function stopAssembly() {
-  for (const animation of glyphAnimations) animation.cancel();
-  glyphAnimations = [];
-  assemblyToggle.removeAttribute('data-playing');
-  assemblyToggle.setAttribute('aria-label', 'Повторить анимацию заголовка');
-}
-
-function playAssembly() {
-  stopAssembly();
-  if (motion.matches) return;
-
-  assemblyToggle.dataset.playing = '';
-  assemblyToggle.setAttribute('aria-label', 'Пропустить анимацию заголовка');
-  const active = glyphs.map((glyph, index) => {
+if (Element.prototype.animate && !motion.matches && (!location.hash || location.hash === '#top')) {
+  const animations = glyphs.map((glyph, index) => {
     const [x, y, angle, delay, duration] = glyphTrajectories[index];
     return glyph.animate([
       {
@@ -48,28 +33,15 @@ function playAssembly() {
         opacity: 1, filter: 'blur(0)', offset: .86,
       },
       { transform: 'none', opacity: 1, filter: 'blur(0)' },
-    ], { delay, duration, fill: 'both' });
+    ], { delay, duration, fill: 'backwards' });
   });
-  glyphAnimations = active;
-  Promise.allSettled(active.map((animation) => animation.finished)).then(() => {
-    if (glyphAnimations === active) stopAssembly();
+  const stopAssembly = () => {
+    for (const animation of animations) animation.cancel();
+  };
+  motion.addEventListener('change', stopAssembly);
+  Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+    motion.removeEventListener('change', stopAssembly);
   });
-}
-
-if (Element.prototype.animate) {
-  assemblyToggle.hidden = motion.matches;
-  assemblyToggle.addEventListener('click', () => {
-    if (glyphAnimations.length) {
-      stopAssembly();
-    } else {
-      playAssembly();
-    }
-  });
-  motion.addEventListener('change', () => {
-    stopAssembly();
-    assemblyToggle.hidden = motion.matches;
-  });
-  if (!motion.matches && (!location.hash || location.hash === '#top')) playAssembly();
 }
 
 let pointerFrame = 0;

@@ -114,19 +114,7 @@ svg { display: block; width: 1.25rem; height: 1.25rem; }
   min-height: clamp(34rem, 74svh, 50rem); padding-block: clamp(2.75rem, 6.2vw, 6rem) 2.8rem;
 }
 .hero-content { position: relative; z-index: 1; padding-block: 1.5rem; }
-.hero-meta {
-  display: flex; gap: .6rem; min-height: 44px; align-items: center; margin-bottom: .72rem;
-}
-.assembly-toggle {
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1px solid #45453c; border-radius: 50%; background: #11110f; color: #cbcbbd;
-  transition: background-color .22s var(--ease), color .22s var(--ease), transform .25s var(--spring);
-}
-.assembly-toggle svg { width: 1.05rem; height: 1.05rem; }
-.assembly-toggle:hover { background: #2c2c26; color: var(--accent); }
-.assembly-toggle:active { transform: scale(.91); }
-.assembly-toggle:not([data-playing]) .assembly-skip-icon,
-.assembly-toggle[data-playing] .assembly-replay-icon { display: none; }
+.hero-kicker { margin-bottom: 1rem; }
 h1 {
   font: 700 clamp(4rem, 8.75vw, 9rem)/.96 var(--display);
   letter-spacing: -.043em; text-transform: uppercase;
@@ -434,7 +422,7 @@ html:has(.booking[open]) { overflow: hidden; }
   .button.header-cta { min-height: 39px; padding-inline: .86rem; font-size: .81rem; }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding-block: 1.5rem 1rem; gap: .8rem; }
   .hero-content { padding-block: .7rem 0; }
-  .hero-meta { margin-bottom: .5rem; }
+  .hero-kicker { margin-bottom: .72rem; }
   h1 { font-size: clamp(3.9rem, 13.7vw, 6.1rem); }
   .hero-description { max-width: 27rem; margin-block: .85rem .95rem; }
   .hero-actions .button { min-height: 45px; padding-inline: .68rem; font-size: .83rem; }
