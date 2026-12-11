@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080908">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="ИМПУЛЬС — концепт московского спортклуба 24/7. Силовой зал, кардио и восстановление.">
   <title>ИМПУЛЬС — Спортклуб 24/7</title>
   <link rel="icon" href="assets/impulse.svg" type="image/svg+xml">
@@ -12,21 +12,26 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div id="top" class="top-anchor" aria-hidden="true"></div>
   <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <clipPath id="hero-mask" clipPathUnits="objectBoundingBox"><path class="liquid-contour" d="M .06 .40 C .09 .17 .30 .05 .50 .045 C .72 .015 .88 .10 .95 .30 C 1.02 .52 .95 .77 .79 .88 C .60 1.02 .35 .96 .19 .88 C .05 .79 -.04 .60 .06 .40 Z"/></clipPath>
     <symbol id="i-signal" viewBox="0 0 38 30"><path d="M1 16h8l4-11 6 21 6-21 4 11h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="m6 6 8 6-8 6zM17 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="#top" aria-label="Импульс — в начало">
         <svg aria-hidden="true"><use href="#i-signal"/></svg><span>ИМПУЛЬС<span class="brand-period">.</span></span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
+        <span class="nav-marker" aria-hidden="true"></span>
         <a href="#zones">Зоны</a><a href="#schedule">Расписание</a><a href="#membership">Абонементы</a>
       </nav>
       <a class="button button-outline header-cta" href="#visit" data-book>Первый визит</a>
@@ -35,31 +40,53 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <div class="hero-visual" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 640px)" srcset="assets/hero-mobile.webp" width="680" height="850">
-          <img src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
-        </picture>
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-content">
-          <p class="eyebrow hero-kicker"><span class="live-dot" aria-hidden="true"></span> Спортклуб 24/7 <span class="eyebrow-divider">/</span> Москва</p>
-          <h1 id="headline"><span class="hero-line">Включи</span><span class="hero-line dot-type">импульс.</span></h1>
+          <div class="hero-meta">
+            <p class="eyebrow hero-kicker"><span class="live-dot" aria-hidden="true"></span> Спортклуб <span class="eyebrow-divider">/</span> Москва</p>
+            <button type="button" class="assembly-toggle" aria-label="Повторить анимацию заголовка" hidden>
+              <svg class="assembly-replay-icon" aria-hidden="true"><use href="#i-replay"/></svg>
+              <svg class="assembly-skip-icon" aria-hidden="true"><use href="#i-skip"/></svg>
+            </button>
+          </div>
+          <h1 id="headline">
+            <span class="hero-line"><span>Включи</span></span>
+            <span class="hero-assembly" aria-hidden="true"><span class="dot-type">и</span><span class="dot-type">м</span><span class="dot-type">п</span><span class="dot-type">у</span><span class="dot-type">л</span><span class="dot-type">ь</span><span class="dot-type">с</span><span class="dot-type">.</span></span>
+            <span class="visually-hidden">импульс.</span>
+          </h1>
           <p class="hero-description">Сила, кардио и восстановление под одной крышей. Тренируйся в своём ритме — даже после полуночи.</p>
           <div class="hero-actions">
             <a class="button button-accent" href="#visit" data-book>Попробовать бесплатно</a>
-            <a class="subtle-link" href="#zones">Смотреть зал <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="button button-outline hero-tour" href="#zones">Смотреть зал <svg aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
         </div>
-        <button class="light-toggle" type="button" aria-pressed="false" hidden>
-          <svg aria-hidden="true"><use href="#i-light"/></svg><span>Приглушить свет</span>
-        </button>
+
+        <div class="hero-stage">
+          <svg class="hero-orbit" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+            <path class="liquid-contour" d="M .06 .40 C .09 .17 .30 .05 .50 .045 C .72 .015 .88 .10 .95 .30 C 1.02 .52 .95 .77 .79 .88 C .60 1.02 .35 .96 .19 .88 C .05 .79 -.04 .60 .06 .40 Z" vector-effect="non-scaling-stroke"/>
+            <path class="liquid-contour orbit-echo" d="M .06 .40 C .09 .17 .30 .05 .50 .045 C .72 .015 .88 .10 .95 .30 C 1.02 .52 .95 .77 .79 .88 C .60 1.02 .35 .96 .19 .88 C .05 .79 -.04 .60 .06 .40 Z" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="hero-visual" aria-hidden="true">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp" width="680" height="850">
+              <img src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+            </picture>
+            <div class="hero-shade"></div>
+          </div>
+          <div class="hero-controls">
+            <div class="pulse-capsule" aria-label="Зал открыт круглосуточно">
+              <span class="pulse-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span>24/7</span>
+            </div>
+            <button class="light-toggle" type="button" aria-pressed="false" hidden>
+              <svg aria-hidden="true"><use href="#i-light"/></svg><span>Приглушить свет</span>
+            </button>
+          </div>
+        </div>
       </div>
       <div class="wrap hero-footer">
         <dl class="stats">
-          <div><dt>24<span>/</span>7</dt><dd>Открыт каждый день</dd></div>
+          <div><dt>24<span>/</span>7</dt><dd>Вход в любое время</dd></div>
           <div><dt>03</dt><dd>Тренировочные зоны</dd></div>
           <div><dt>0 <span>₽</span></dt><dd>Первый визит</dd></div>
         </dl>
@@ -74,33 +101,36 @@
         </div>
         <p>Выбери нагрузку под свой день. Все три зоны доступны с любым абонементом.</p>
       </div>
-      <div class="zone-grid">
-        <article class="zone-card" data-reveal>
+      <div class="zone-grid" role="group" aria-label="Тренировочные зоны">
+        <article class="zone-card is-active" data-reveal>
           <img loading="lazy" decoding="async" src="assets/strength.webp" alt="" width="540" height="830">
           <div class="zone-caption">
-            <p class="eyebrow">Силовая зона</p>
+            <p class="eyebrow">Свободные веса</p>
             <h3>Сила</h3>
-            <p>Свободные веса, стойки и помосты.</p>
+            <p>Стойки, помосты и техника работы со штангой.</p>
           </div>
-          <a class="zone-link" href="#schedule" data-zone="strength" aria-label="Расписание силовых тренировок"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="zone-choice" type="button" aria-pressed="true" aria-label="Показать зону «Сила»" hidden></button>
+          <a class="zone-link" href="#schedule" data-zone="strength" aria-label="Расписание силовых тренировок">Расписание <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="zone-card" data-reveal>
           <img loading="lazy" decoding="async" src="assets/cardio.webp" alt="" width="540" height="830">
           <div class="zone-caption">
             <p class="eyebrow">Кардио</p>
             <h3>Пульс</h3>
-            <p>Бег, гребля и интервалы.</p>
+            <p>Бег, гребля и интервалы в своём темпе.</p>
           </div>
-          <a class="zone-link" href="#schedule" data-zone="cardio" aria-label="Расписание кардиотренировок"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="zone-choice" type="button" aria-pressed="false" aria-label="Показать зону «Пульс»" hidden></button>
+          <a class="zone-link" href="#schedule" data-zone="cardio" aria-label="Расписание кардиотренировок">Расписание <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="zone-card" data-reveal>
           <img loading="lazy" decoding="async" src="assets/recovery.webp" alt="" width="540" height="830">
           <div class="zone-caption">
             <p class="eyebrow">Восстановление</p>
             <h3>Выдох</h3>
-            <p>Мобилити и мягкая растяжка.</p>
+            <p>Мобилити и мягкая растяжка после нагрузки.</p>
           </div>
-          <a class="zone-link" href="#schedule" data-zone="recovery" aria-label="Расписание тренировок на восстановление"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="zone-choice" type="button" aria-pressed="false" aria-label="Показать зону «Выдох»" hidden></button>
+          <a class="zone-link" href="#schedule" data-zone="recovery" aria-label="Расписание тренировок на восстановление">Расписание <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
     </section>
@@ -116,6 +146,7 @@
         </div>
         <div class="schedule-controls" hidden>
           <div class="days" role="group" aria-label="День недели">
+            <span class="day-marker" aria-hidden="true"></span>
             <button type="button" data-day="0" aria-label="Понедельник" aria-pressed="true">Пн</button>
             <button type="button" data-day="1" aria-label="Вторник" aria-pressed="false">Вт</button>
             <button type="button" data-day="2" aria-label="Среда" aria-pressed="false">Ср</button>
@@ -124,7 +155,7 @@
             <button type="button" data-day="5" aria-label="Суббота" aria-pressed="false">Сб</button>
             <button type="button" data-day="6" aria-label="Воскресенье" aria-pressed="false">Вс</button>
           </div>
-          <label class="select-shell"><span class="visually-hidden">Зона</span><select id="zone-filter">
+          <label class="select-shell" for="zone-filter"><span class="visually-hidden">Зона</span><select id="zone-filter">
             <option value="">Все зоны</option><option value="strength">Сила</option><option value="cardio">Пульс</option><option value="recovery">Выдох</option>
           </select></label>
         </div>
@@ -281,7 +312,7 @@
         <p>Выбери зону и пройди демозапись. Для неё не нужны телефон и почта.</p>
         <button class="button button-accent" type="button" data-book hidden>Выбрать тренировку</button>
         <noscript><p>Для демозаписи нужно включить JavaScript.</p></noscript>
-        <svg class="visit-signal" aria-hidden="true"><use href="#i-signal"/></svg>
+        <div class="visit-shape" aria-hidden="true"></div>
       </div>
     </section>
   </main>
