@@ -342,12 +342,24 @@ h1 {
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before, .faq summary::after {
-  position: absolute; right: .36rem; top: 50%; width: .9rem; height: 1px;
-  background: var(--accent); content: ""; transition: transform .22s var(--ease);
+  position: absolute; top: 50%; content: ""; transform: translateY(-50%);
 }
-.faq summary::after { transform: rotate(90deg); }
-.faq details[open] summary::after { transform: rotate(0deg); }
+.faq summary::before { right: .36rem; width: .9rem; border-top: 1px solid currentColor; }
+.faq summary::after { right: calc(.81rem - .5px); height: .9rem; border-right: 1px solid currentColor; }
+.faq details[open] summary::after { content: none; }
 .faq details p { color: var(--muted); padding: 0 1.25rem 1rem 0; }
+
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 130ms ease-out, content-visibility 130ms allow-discrete;
+    }
+    .faq details[open]::details-content { block-size: auto; }
+  }
+}
 
 .visit { overflow: clip; background: #11120e; border-block: 1px solid #3b3c32; }
 .visit-inner { isolation: isolate; position: relative; padding-block: clamp(3.8rem, 7.2vw, 7rem); }
